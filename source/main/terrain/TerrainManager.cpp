@@ -344,7 +344,6 @@ void TerrainManager::initFog()
         gEnv->sceneManager->setFog(FOG_NONE);
     }
     else {
-        Math::Log()
         gEnv->sceneManager->setFog(FOG_EXP, m_def.ambient_color, 0.500f, m_sight_range * 0.65f, m_sight_range*0.9);
         //fog = 1/e^(distance * density);
     }
