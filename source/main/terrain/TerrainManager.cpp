@@ -338,10 +338,14 @@ void TerrainManager::initLight()
 
 void TerrainManager::initFog()
 {
-    if (m_sight_range >= UNLIMITED_SIGHTRANGE)
+    if (m_sight_range >= UNLIMITED_SIGHTRANGE) {
         gEnv->sceneManager->setFog(FOG_NONE);
-    else
-        gEnv->sceneManager->setFog(FOG_LINEAR, m_def.ambient_color, 0.000f, m_sight_range * 0.65f, m_sight_range*0.9);
+    }
+    else {
+        Math::Log()
+        gEnv->sceneManager->setFog(FOG_EXP, m_def.ambient_color, 0.500f, m_sight_range * 0.65f, m_sight_range*0.9);
+        //fog = 1/e^(distance * density);
+    }
 }
 
 void TerrainManager::initVegetation()
@@ -381,7 +385,7 @@ void TerrainManager::fixCompositorClearColor()
                     CompositionPass* p = ctp->getPass(0);
                     if (p)
                     {
-                        p->setClearColour(Ogre::ColourValue::Black);
+                        p->setClearColour(Ogre::ColourValue::Red);
                     }
                 }
             }
