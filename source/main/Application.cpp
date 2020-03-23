@@ -26,31 +26,13 @@
 #include "Application.h"
 
 #include "CacheSystem.h"
+#include "Console.h"
 #include "ContentManager.h"
 #include "GUIManager.h"
 #include "InputEngine.h"
 #include "OgreSubsystem.h"
 #include "OverlayWrapper.h"
 #include "MumbleIntegration.h"
-
-/* -------------------- Research of debug options (only_a_ptr, 06/2017) ----------------------
-
-    ROR.CONF NAME            | GVar name ('+': added) --- Description
-
-["Debug Truck Mass"]         | GVar: diag_truck_mass  --- extra logging on runtime - mass recalculation.
-["Debug Collisions"]         | GVar: diag_collisions  --- visual debug of static map collisions. Only effective on map load.
-["EnvMapDebug"]              | GVar: diag_envmap      --- effective on terrain load (envmap init).
-["VideoCameraDebug"]         | GVar: diag_videocameras--- creates debug mesh showing videocamera direction. Effective on vehicle spawn.
-
-["Enable Ingame Console"]    |       +                --- Equivalent to "\log" console command, echoes all RoR.log output to console. Reported to cause massive slowdown on startup.
-["Beam Break Debug"]         |       +                --- Use before spawn, lasts entire vehicle lifetime.
-["Beam Deform Debug"]        |       +                --- Use before spawn, lasts entire vehicle lifetime.
-["Trigger Debug"]            |       +                --- Use before spawn, lasts entire vehicle lifetime.
-
-["Advanced Logging"]         | ~ no gvar ~            --- DEAD, used in removed 'ScopeLog' feature of old spawner.
-["DebugBeams"]                                        --- Pre configured debug overlay mode --- DEAD since debug overlay has been remade with different modes 
-
-*/
 
 namespace RoR {
 namespace App {
@@ -62,10 +44,10 @@ namespace App {
 
 // Object instances
 static OgreSubsystem*   g_ogre_subsystem;
+static Console          g_console;
 static ContentManager   g_content_manager;
 static OverlayWrapper*  g_overlay_wrapper;
 static GUIManager*      g_gui_manager;
-static Console*         g_console;
 static InputEngine*     g_input_engine;
 static CacheSystem*     g_cache_system;
 static MainMenu*        g_main_menu;
@@ -169,7 +151,7 @@ static TerrainManager*  g_sim_terrain;
  GVarPod_A<float>         io_ffb_center_gain      ("io_ffb_center_gain",      "Force Feedback Centering",  0.f);
  GVarPod_A<float>         io_ffb_master_gain      ("io_ffb_master_gain",      "Force Feedback Gain",       0.f);
  GVarPod_A<float>             io_ffb_stress_gain  ("io_ffb_stress_gain",      "Force Feedback Stress",     0.f);
- GVarEnum_AP<IoInputGrabMode> io_input_grab_mode  ("io_input_grab_mode",      "Input Grab",                IoInputGrabMode::NONE,   IoInputGrabMode::NONE);
+ GVarEnum_AP<IoInputGrabMode> io_input_grab_mode  ("io_input_grab_mode",      "Input Grab",                IoInputGrabMode::ALL,   IoInputGrabMode::ALL);
  GVarPod_A<bool>              io_arcade_controls  ("io_arcade_controls",      "ArcadeControls",            false);
  GVarPod_A<int>           io_outgauge_mode        ("io_outgauge_mode",        "OutGauge Mode",             0); // 0 = disabled, 1 = enabled
  GVarStr_A<50>            io_outgauge_ip          ("io_outgauge_ip",          "OutGauge IP",               "192.168.1.100");
@@ -185,8 +167,8 @@ static TerrainManager*  g_sim_terrain;
  GVarPod_A<bool>          audio_menu_music        ("audio_menu_music",        "MainMenuMusic",             false);
 
 // Graphics
- GVarEnum_AP<GfxFlaresMode>  gfx_flares_mode      ("gfx_flares_mode",         "Lights",                    GfxFlaresMode::ALL_VEHICLES_HEAD_ONLY, GfxFlaresMode::ALL_VEHICLES_HEAD_ONLY);
- GVarEnum_AP<GfxShadowType>  gfx_shadow_type      ("gfx_shadow_type",         "Shadow technique",          GfxShadowType::NONE,     GfxShadowType::NONE);
+ GVarEnum_AP<GfxFlaresMode>  gfx_flares_mode      ("gfx_flares_mode",         "Lights",                    GfxFlaresMode::ALL_VEHICLES_ALL_LIGHTS, GfxFlaresMode::ALL_VEHICLES_ALL_LIGHTS);
+ GVarEnum_AP<GfxShadowType>  gfx_shadow_type      ("gfx_shadow_type",         "Shadow technique",          GfxShadowType::PSSM,     GfxShadowType::PSSM);
  GVarEnum_AP<GfxExtCamMode>  gfx_extcam_mode      ("gfx_extcam_mode",         "External Camera Mode",      GfxExtCamMode::PITCHING, GfxExtCamMode::PITCHING);
  GVarEnum_AP<GfxSkyMode>     gfx_sky_mode         ("gfx_sky_mode",            "Sky effects",               GfxSkyMode::CAELUM,   GfxSkyMode::CAELUM);
  GVarEnum_AP<GfxTexFilter>   gfx_texture_filter   ("gfx_texture_filter",      "Texture Filtering",         GfxTexFilter::ANISOTROPIC, GfxTexFilter::ANISOTROPIC);
@@ -216,6 +198,7 @@ static TerrainManager*  g_sim_terrain;
  GVarPod_A<bool>          gfx_flexbody_cache      ("gfx_flexbody_cache",      "Flexbody_UseCache",         false);
  GVarPod_A<bool>          gfx_reduce_shadows      ("gfx_reduce_shadows",      "Shadow optimizations",      true);
  GVarPod_A<bool>          gfx_enable_rtshaders    ("gfx_enable_rtshaders",    "Use RTShader System",       false);
+ GVarPod_A<bool>          gfx_classic_shaders     ("gfx_classic_shaders",      "Classic material shaders",       false);
 
 // Instance management
 void SetMainMenu       (MainMenu* obj)                { g_main_menu = obj; }
@@ -228,7 +211,7 @@ OgreSubsystem*         GetOgreSubsystem      () { return g_ogre_subsystem; };
 ContentManager*        GetContentManager     () { return &g_content_manager;}
 OverlayWrapper*        GetOverlayWrapper     () { return g_overlay_wrapper;}
 GUIManager*            GetGuiManager         () { return g_gui_manager;}
-Console*               GetConsole            () { return g_gui_manager->GetConsole();}
+Console*               GetConsole            () { return &g_console;}
 InputEngine*           GetInputEngine        () { return g_input_engine;}
 CacheSystem*           GetCacheSystem        () { return g_cache_system;}
 MainMenu*              GetMainMenu           () { return g_main_menu;}
@@ -337,7 +320,6 @@ const char* EnumToStr(SimState v)
     case SimState::OFF        : return "OFF";
     case SimState::RUNNING    : return "RUNNING";
     case SimState::PAUSED     : return "PAUSED";
-    case SimState::SELECTING  : return "SELECTING";
     case SimState::EDITOR_MODE: return "EDITOR_MODE";
     default                   : return "~invalid~";
     }
