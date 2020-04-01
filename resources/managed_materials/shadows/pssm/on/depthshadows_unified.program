@@ -1,0 +1,30 @@
+
+vertex_program PSSM/ShadowCasterVertex unified
+{
+    delegate PSSM/ShadowCasterVertexCg
+    delegate PSSM/ShadowCasterVertexGlsl
+}
+
+fragment_program PSSM/ShadowCasterFrag unified
+{
+    delegate PSSM/ShadowCasterFragCg
+    delegate PSSM/ShadowCasterFragGlsl
+}
+
+fragment_program PSSM/ShadowCasterAlphaFrag unified
+{
+    delegate PSSM/ShadowCasterAlphaFragCg
+    delegate PSSM/ShadowCasterAlphaFragGlsl
+}
+
+vertex_program PSSM/ShadowReceiverVertex unified
+{
+    delegate PSSM/ShadowReceiverVertexCg
+    delegate PSSM/ShadowReceiverVertexGlsl
+}
+
+fragment_program PSSM/ShadowReceiverFrag unified
+{
+    delegate PSSM/ShadowReceiverFragCg
+    delegate PSSM/ShadowReceiverFragGlsl
+}

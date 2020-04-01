@@ -1,37 +1,30 @@
 
-vertex_program PSSM/shadow_caster_vs cg
+vertex_program PSSM/ShadowCasterVertexGlsl glsl
 {
-	source pssm.cg
-	profiles vs_2_0 arbvp1
-	entry_point shadow_caster_vs
+	source programs/glsl/shadow_caster_vp.glsl
 	default_params
 	{
 		param_named_auto wvpMat worldviewproj_matrix
 	}
 }
-fragment_program PSSM/shadow_caster_ps cg
+
+fragment_program PSSM/ShadowCasterFragGlsl glsl
 {
-	source pssm.cg
-	profiles ps_2_0 arbfp1
-	entry_point shadow_caster_ps
+	source programs/glsl/shadow_caster_fp.glsl
 	default_params
 	{
 	}
 }
-fragment_program PSSM/shadow_caster_alpha_ps cg
+fragment_program PSSM/ShadowCasterAlphaFragGlsl glsl
 {
-	source pssm.cg
-	profiles ps_2_0 arbfp1
-	entry_point shadow_caster_alpha_ps
+	source programs/glsl/shadow_caster_alpha_fp.glsl
 	default_params
 	{
 	}
 }
-vertex_program PSSM/shadow_receiver_vs cg
+vertex_program PSSM/ShadowReceiverVertexGlsl glsl
 {
-	source pssm.cg
-	profiles vs_1_1 arbvp1
-	entry_point shadow_receiver_vs
+	source programs/glsl/shadow_receiver_vp.glsl
 
 	default_params
 	{
@@ -47,11 +40,9 @@ vertex_program PSSM/shadow_receiver_vs cg
 	}
 }
 
-fragment_program PSSM/shadow_receiver_ps cg
+fragment_program PSSM/ShadowReceiverFragGlsl glsl
 {
-	source pssm.cg
-	profiles ps_2_x arbfp1
-	entry_point shadow_receiver_ps
+	source programs/glsl/shadow_receiver_fp.glsl
 
 	default_params
 	{
@@ -63,5 +54,12 @@ fragment_program PSSM/shadow_receiver_ps cg
 		param_named_auto invShadowMapSize2	inverse_texture_size 2
 		//param_named pssmSplitPoints MANUAL 0
 		shared_params_ref pssm_params  
+
+		param_named diffuse int 3
+		param_named specular int 4
+		param_named normalMap int 5
+		param_named shadowMap0 int 0
+		param_named shadowMap1 int 1
+		param_named shadowMap2 int 2
 	}
 }

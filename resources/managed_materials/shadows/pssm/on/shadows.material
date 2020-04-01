@@ -5,8 +5,8 @@ abstract technique Shadows/managed/base_receiver
 			ambient 1 1 1 1
 			diffuse 1 1 1 1
 			
-			vertex_program_ref PSSM/shadow_receiver_vs {}
-			fragment_program_ref PSSM/shadow_receiver_ps {}
+			vertex_program_ref PSSM/ShadowReceiverVertex {}
+			fragment_program_ref PSSM/ShadowReceiverFrag {}
 			
 			texture_unit shadow_tex0
 			{

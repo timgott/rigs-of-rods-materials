@@ -1,3 +1,5 @@
+#version 120
+
 uniform vec4 invShadowMapSize0;
 uniform vec4 invShadowMapSize1;
 uniform vec4 invShadowMapSize2;
@@ -20,36 +22,35 @@ varying vec4 vLightPosition1;
 varying vec4 vLightPosition2;
 varying vec3 vNormal;
 
-varying vec3 vUv;
-varying vec3 vLightDir;
-varying vec3 vHalfAngle;
-varying vec4 vLightPosition0;
-varying vec4 vLightPosition1;
-varying vec4 vLightPosition2;
-varying vec3 vNormal;
-
-out vec4 oColour;
-
 float shadowPCF(sampler2D shadowMap, vec4 shadowMapPos, vec2 offset)
 {
 	shadowMapPos = shadowMapPos / shadowMapPos.w;
-	vec2 vUv = shadowMapPos.xy;
+	vec2 uv = shadowMapPos.xy;
 	vec3 o = vec3(offset, -offset.x) * 0.3f;
 
-	//return	(shadowMapPos.z <= tex2D(shadowMap, vUv.xy).r) ? 1 : 0;
+	//return	(shadowMapPos.z <= texture2D(shadowMap, uv.xy).r) ? 1 : 0;
 	// Note: We using 2x2 PCF. Good enough and is alot faster.
-	float c =	(shadowMapPos.z <= tex2D(shadowMap, vUv.xy - o.xy).r) ? 1 : 0; //topleft
-	c +=		(shadowMapPos.z <= tex2D(shadowMap, vUv.xy + o.xy).r) ? 1 : 0; //bottomright
-	c +=		(shadowMapPos.z <= tex2D(shadowMap, vUv.xy + o.zy).r) ? 1 : 0; //bottomleft
-	c +=		(shadowMapPos.z <= tex2D(shadowMap, vUv.xy - o.zy).r) ? 1 : 0; // topright
+	float c =	(shadowMapPos.z <= texture2D(shadowMap, uv.xy - o.xy).r) ? 1 : 0; //topleft
+	c +=		(shadowMapPos.z <= texture2D(shadowMap, uv.xy + o.xy).r) ? 1 : 0; //bottomright
+	c +=		(shadowMapPos.z <= texture2D(shadowMap, uv.xy + o.zy).r) ? 1 : 0; //bottomleft
+	c +=		(shadowMapPos.z <= texture2D(shadowMap, uv.xy - o.zy).r) ? 1 : 0; // topright
 	return c / 5;
+}
+
+// hlsl compatibility
+vec4 lit(float NdotL, float NdotH, float m) {
+  float ambient = 1.0;
+  float diffuse = max(NdotL, 0.0);
+  float specular = step(0.0, NdotL) * max(NdotH * m, 0.0);
+
+  return vec4(ambient, diffuse, specular, 1.0);
 }
 
 // to put it simply, this does 100% per pixel diffuse lighting
 void main()
 {
 	// calculate shadow
-	float shadowing = 1.0f;
+	float shadowing = 1.0f;	
 	vec4 splitColour;
 
 	if (vUv.z <= pssmSplitPoints.y)
@@ -84,6 +85,6 @@ void main()
 	// calculate lit value.
 	vec4 lighting = lit(dot(vNormal, lightVec), dot(vNormal, vHalfAngle), shininess * 52) * 	(0.3f + 0.7f * shadowing);
 
-	oColour = (diffuseColour * clamp(ambient + lightDiffuse * lighting.y, 0, 1)) + 	(lightSpecular * specularColour * lighting.z);
-	oColour.w = diffuseColour.w;
+	gl_FragColor = (diffuseColour * clamp(ambient + lightDiffuse * lighting.y, 0, 1)) + 	(lightSpecular * specularColour * lighting.z);
+	gl_FragColor.w = diffuseColour.w;
 }

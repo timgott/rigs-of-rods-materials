@@ -7,7 +7,7 @@ uniform mat4 texWorldViewProjMatrix2;
 
 attribute vec4 position;
 attribute vec3 normal;
-attribute vec2 uv;
+attribute vec2 uv0;
 
 varying vec3 vUv;
 varying vec3 vLightDir;
@@ -20,10 +20,10 @@ varying vec3 vNormal;
 void main()
 {
 	// calculate output position
-	gl_Position = mul(worldViewProjMatrix, position);
+	gl_Position = worldViewProjMatrix * position;
 
 	// main uv's unchanged
-	vUv.xy = uv;
+	vUv.xy = uv0;
 	vUv.z = gl_Position.z;
 
 	// calculate tangent space light vector
