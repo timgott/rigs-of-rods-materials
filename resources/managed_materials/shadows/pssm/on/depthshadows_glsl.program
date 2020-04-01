@@ -20,6 +20,7 @@ fragment_program PSSM/ShadowCasterAlphaFragGlsl glsl
 	source programs/glsl/shadow_caster_alpha_fp.glsl
 	default_params
 	{
+		param_named alphaMap int 0
 	}
 }
 vertex_program PSSM/ShadowReceiverVertexGlsl glsl

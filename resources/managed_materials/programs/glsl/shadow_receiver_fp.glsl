@@ -34,7 +34,7 @@ float shadowPCF(sampler2D shadowMap, vec4 shadowMapPos, vec2 offset)
 	c +=		(shadowMapPos.z <= texture2D(shadowMap, uv.xy + o.xy).r) ? 1 : 0; //bottomright
 	c +=		(shadowMapPos.z <= texture2D(shadowMap, uv.xy + o.zy).r) ? 1 : 0; //bottomleft
 	c +=		(shadowMapPos.z <= texture2D(shadowMap, uv.xy - o.zy).r) ? 1 : 0; // topright
-	return c / 5;
+	return c / 4;
 }
 
 // hlsl compatibility
@@ -80,10 +80,11 @@ void main()
 
 	// specular
 	vec4 specularColour = texture2D(specular, vUv.xy);
-	float shininess = specularColour.w;  specularColour.w = 1;
+	float shininess = specularColour.w;  
+	specularColour.w = 1;
 
 	// calculate lit value.
-	vec4 lighting = lit(dot(vNormal, lightVec), dot(vNormal, vHalfAngle), shininess * 52) * 	(0.3f + 0.7f * shadowing);
+	vec4 lighting = lit(dot(vNormal, lightVec), dot(vNormal, vHalfAngle), shininess * 52) * (0.3f + 0.7f * shadowing);
 
 	gl_FragColor = (diffuseColour * clamp(ambient + lightDiffuse * lighting.y, 0, 1)) + 	(lightSpecular * specularColour * lighting.z);
 	gl_FragColor.w = diffuseColour.w;
