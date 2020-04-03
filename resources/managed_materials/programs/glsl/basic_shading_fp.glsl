@@ -89,7 +89,7 @@ void main()
 	specularColour.w = 1;
 
 	// calculate lit value.
-	vec4 lighting = lit(dot(vNormal, lightVec), dot(vNormal, vHalfAngle), shininess * 52) * (0.3f + 0.7f * shadowing);
+	vec4 lighting = lit(dot(vNormal, lightVec), dot(vNormal, vHalfAngle), shininess * 52) * (shadowing);
 
 	gl_FragColor = (diffuseColour * clamp(ambient + lightDiffuse * lighting.y, 0, 1)) + (lightSpecular * specularColour * lighting.z);
 
