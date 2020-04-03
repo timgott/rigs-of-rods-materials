@@ -1,7 +1,7 @@
 abstract material RoR/Managed_Mats/Base
 {
-	technique WithShadows: RoR/Managed_Mats/Base/base_receive_shadows {}
-    technique BaseTechnique: RoR/Managed_Mats/Base/base_technique {}
+	technique WithShadows: RoR/Managed_Mats/Base/ReceiveShadows {}
+    technique BaseTechnique: RoR/Managed_Mats/Base/NoShadows {}
 }
 
 //No shadows on these
@@ -32,13 +32,16 @@ abstract material RoR/Managed_Mats/Transparent : RoR/Managed_Mats/Base
 	}
 }
 
-abstract technique RoR/Managed_Mats/Base/base_receive_shadows
+abstract technique RoR/Managed_Mats/Base/ReceiveShadows
 {
     scheme shadows // technique will be active automatically as soon as this scheme is selected
 
 	pass BaseRender
 	{
-        vertex_program_ref BasicShading/Vertex {}
+		ambient 1 1 1 1
+		diffuse 1 1 1 1
+
+		vertex_program_ref BasicShading/Vertex {}
         fragment_program_ref BasicShading/FragShadows {
 		}
 
@@ -81,7 +84,7 @@ abstract technique RoR/Managed_Mats/Base/base_receive_shadows
 	}
 }
 
-abstract technique RoR/Managed_Mats/Base/base_technique
+abstract technique RoR/Managed_Mats/Base/NoShadows
 {
 	pass BaseRender
 	{
