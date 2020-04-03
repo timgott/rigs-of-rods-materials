@@ -1,90 +1,110 @@
-import * from "shadows.material"
-import * from "texture_manager.material"
-
 abstract material RoR/Managed_Mats/Base
 {
-	technique BaseTechnique: Shadows/managed/base_receiver
-	{
-	//Texture is rendred here
-		pass BaseRender
-		{
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
-		}
-	}
-}
-
-abstract material RoR/Managed_Mats/BaseNoShadows
-{
-	technique BaseTechnique
-	{
-		pass BaseRender
-		{
-		 texture_unit Diffuse_Map
-		 {
-				texture_alias diffuse_tex
-		 }
-		}
-	}
-}
-
-abstract material RoR/Managed_Mats/BaseSpecular
-{
-	technique BaseTechnique: Shadows/managed/base_receiver
-	{
-	//Texture is rendred here
-		pass BaseRender
-		{
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
-		}
-		pass SpecularMapping1: Texture/managed/SpecularMapping
-		{
-			texture_unit SpecularMapping1_Tex
-			{
-				texture_alias specular_tex
-			}
-		}
-	}
+	//technique WithShadows: RoR/Managed_Mats/Base/base_receive_shadows {}
+    technique BaseTechnique: RoR/Managed_Mats/Base/base_receive_shadows {}
 }
 
 //No shadows on these
 abstract material RoR/Managed_Mats/Vegetation
 {	
-	technique BaseTechnique: Shadows/managed_transparent/base_receiver
+	technique *
 	{
-	//Texture is rendred here
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater_equal 192
 			cull_hardware none
 			cull_software none
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
 		}
 	}
 }
 
-abstract material RoR/Managed_Mats/Transparent
+abstract material RoR/Managed_Mats/Transparent : RoR/Managed_Mats/Base
 {
-	technique BaseTechnique: Shadows/managed_transparent/base_receiver
-	{
-	//Texture is rendred here
-		pass BaseRender
-		{
-			alpha_rejection greater_equal 192
+	technique * {
+		pass * {
+			scene_blend alpha_blend
+
 			cull_hardware none
 			cull_software none
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
+
+			depth_write off
+		}
+	}
+}
+
+abstract technique RoR/Managed_Mats/Base/base_receive_shadows
+{
+    scheme shadows
+
+	pass BaseRender
+	{
+        vertex_program_ref BasicShading/Vertex {}
+        fragment_program_ref BasicShading/FragShadows {
+		}
+
+		texture_unit shadow_tex0
+		{
+			content_type shadow
+			tex_address_mode clamp
+			tex_border_colour 1.0 1.0 1.0 1.0
+			filtering anisotropic anisotropic none
+		}
+		texture_unit shadow_tex1
+		{
+			content_type shadow
+			tex_address_mode clamp
+			tex_border_colour 1.0 1.0 1.0 1.0
+			filtering anisotropic anisotropic none
+		}
+		texture_unit shadow_tex2
+		{
+			content_type shadow
+			tex_address_mode clamp
+			tex_border_colour 1.0 1.0 1.0 1.0
+			filtering anisotropic anisotropic none
+		}
+
+        texture_unit Diffuse_Map
+		{
+			texture_alias diffuse_tex
+		}
+
+        texture_unit Specular_Map
+		{
+			// nothing specified for now, derivers can override
+		}
+
+		texture_unit Dmg_Diffuse_Map
+		{
+			tex_coord_set 2
+		}
+	}
+}
+
+abstract technique RoR/Managed_Mats/Base/base_technique
+{
+	pass BaseRender
+	{
+        ambient 1 1 1 1
+		diffuse 1 1 1 1
+
+        vertex_program_ref BasicShading/Vertex {}
+        fragment_program_ref BasicShading/Frag {}
+
+        texture_unit Diffuse_Map
+		{
+			texture_alias diffuse_tex
+			tex_coord_set 0
+		}
+
+        texture_unit Specular_Map
+		{
+			// nothing specified for now, derivers can override
+		}
+
+		texture_unit Dmg_Diffuse_Map
+		{
+			tex_coord_set 2
 		}
 	}
 }

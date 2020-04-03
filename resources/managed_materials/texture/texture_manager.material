@@ -53,12 +53,12 @@ abstract technique WaterMapping
 
 abstract technique AOMapping
 {
-		pass AOMap
+	pass AOMap
+	{
+		scene_blend modulate
+		texture_unit ao
 		{
-			scene_blend modulate
-			texture_unit ao
-			{
-				texture_alias aomap_tex
-			}
+			texture_alias aomap_tex
 		}
+	}
 }

@@ -2238,144 +2238,45 @@ void ActorSpawner::ProcessManagedMaterial(RigDef::ManagedMaterial & def)
     }
 
     std::string custom_name = def.name + ACTOR_ID_TOKEN + TOSTRING(m_actor->ar_instance_id);
-    Ogre::MaterialPtr material;
-    if (def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_STANDARD || def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_TRANSPARENT)
+    
+    std::string mat_name_base;
+    if (def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_STANDARD)
     {
-        std::string mat_name_base
-            = (def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_STANDARD)
-            ? "managed/flexmesh_standard"
-            : "managed/flexmesh_transparent";
+        mat_name_base = "managed/flexmesh_standard";
+    }
+    else if (def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_TRANSPARENT)
+    {
+        mat_name_base = "managed/flexmesh_transparent";
+    }
+    else if (def.type == RigDef::ManagedMaterial::TYPE_MESH_TRANSPARENT)
+    {
+        mat_name_base = "managed/mesh_transparent";
+    }
+    else //if (def.type == RigDef::ManagedMaterial::TYPE_MESH_STANDARD)
+    {
+        mat_name_base = "managed/mesh_standard";
+    }
 
+    std::string material_name;
+    bool usingClassicMaterials = App::gfx_classic_shaders.GetActive();
+
+    // TODO: Fix nicemetal material names
+    if (def.HasSpecularMap())
+    {
         if (def.HasDamagedDiffuseMap())
-        {
-            if (def.HasSpecularMap())
-            {
-                /* FLEXMESH, damage, specular */
-                if (App::gfx_classic_shaders.GetActive())
-                {
-                material = this->InstantiateManagedMaterial(mat_name_base + "/speculardamage_nicemetal", custom_name);
-                }
-                else
-                {
-                material = this->InstantiateManagedMaterial(mat_name_base + "/speculardamage", custom_name);
-                }
-                if (material.isNull())
-                {
-                    return;
-                }
-                if(App::gfx_classic_shaders.GetActive())
-                {
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Dmg_Diffuse_Map")->setTextureName(def.damaged_diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Specular_Map")->setTextureName(def.specular_map);
-                material->getTechnique("BaseTechnique")->getPass("Specular")->getTextureUnitState("Specular_Map")->setTextureName(def.specular_map);
-                }
-                else
-                {
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Dmg_Diffuse_Map")->setTextureName(def.damaged_diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("SpecularMapping1")->getTextureUnitState("SpecularMapping1_Tex")->setTextureName(def.specular_map);
-                }
-            }
-            else
-            {
-                /* FLEXMESH, damage, no_specular */
-                material = this->InstantiateManagedMaterial(mat_name_base + "/damageonly", custom_name);
-                if (material.isNull())
-                {
-                    return;
-                }
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Dmg_Diffuse_Map")->setTextureName(def.damaged_diffuse_map);
-            }
-        }
+            material_name = mat_name_base + (usingClassicMaterials ? "/speculardamage_nicemetal" : "/speculardamage");
         else
-        {
-            if (def.HasSpecularMap())
-            {
-                /* FLEXMESH, no_damage, specular */
-                if (App::gfx_classic_shaders.GetActive())
-                {
-                 material = this->InstantiateManagedMaterial(mat_name_base + "/specularonly_nicemetal", custom_name);
-                }
-                else
-                {
-                material = this->InstantiateManagedMaterial(mat_name_base + "/specularonly", custom_name);
-                 }
-                if (material.isNull())
-                {
-                    return;
-                }
-                if (App::gfx_classic_shaders.GetActive())
-                {
-                    material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                    material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Specular_Map")->setTextureName(def.specular_map);
-                    material->getTechnique("BaseTechnique")->getPass("Specular")->getTextureUnitState("Specular_Map")->setTextureName(def.specular_map);
-                }
-                else
-                {
-                    material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                    material->getTechnique("BaseTechnique")->getPass("SpecularMapping1")->getTextureUnitState("SpecularMapping1_Tex")->setTextureName(def.specular_map);
-                }
-            }
-            else
-            {
-                /* FLEXMESH, no_damage, no_specular */
-                material = this->InstantiateManagedMaterial(mat_name_base + "/simple", custom_name);
-                if (material.isNull())
-                {
-                    return;
-                }
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-            }
-        }
+            material_name = mat_name_base + (usingClassicMaterials ? "/specular_nicemetal" : "/specular");
     }
-    else if (def.type == RigDef::ManagedMaterial::TYPE_MESH_STANDARD || def.type == RigDef::ManagedMaterial::TYPE_MESH_TRANSPARENT)
+    else
     {
-        Ogre::String mat_name_base
-            = (def.type == RigDef::ManagedMaterial::TYPE_MESH_STANDARD)
-            ? "managed/mesh_standard"
-            : "managed/mesh_transparent";
-
-        if (def.HasSpecularMap())
-        {
-            /* MESH, specular */
-            if (App::gfx_classic_shaders.GetActive())
-            {
-                material = this->InstantiateManagedMaterial(mat_name_base + "/specular_nicemetal", custom_name);
-            }
-            else
-            {
-                material = this->InstantiateManagedMaterial(mat_name_base + "/specular", custom_name);
-            }
-            if (material.isNull())
-            {
-                return;
-            }
-            if (App::gfx_classic_shaders.GetActive())
-            {
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Specular_Map")->setTextureName(def.specular_map);
-                material->getTechnique("BaseTechnique")->getPass("Specular")->getTextureUnitState("Specular_Map")->setTextureName(def.specular_map);
-            }
-            else
-            {
-                material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-                material->getTechnique("BaseTechnique")->getPass("SpecularMapping1")->getTextureUnitState("SpecularMapping1_Tex")->setTextureName(def.specular_map);
-            }
-        }
+        if (def.HasDamagedDiffuseMap())
+            material_name = mat_name_base + "/damage";
         else
-        {
-            /* MESH, no_specular */
-            material = this->InstantiateManagedMaterial(mat_name_base + "/simple", custom_name);
-            if (material.isNull())
-            {
-                return;
-            }
-            material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map")->setTextureName(def.diffuse_map);
-
-        }
+            material_name = mat_name_base + "/simple";
     }
+
+    Ogre::MaterialPtr material = this->InstantiateManagedMaterial(material_name, custom_name);
 
     if (def.type != RigDef::ManagedMaterial::TYPE_INVALID)
     {
@@ -2388,13 +2289,28 @@ void ActorSpawner::ProcessManagedMaterial(RigDef::ManagedMaterial & def)
                 {
                     material->getTechnique("BaseTechnique")->getPass("Specular")->setCullingMode(Ogre::CULL_NONE);
                 }
-                else
-                {
-                    material->getTechnique("BaseTechnique")->getPass("SpecularMapping1")->setCullingMode(Ogre::CULL_NONE);
-                }
             }
         }
     }
+
+    Ogre::TextureUnitState *diffuse_texture_unit;
+    Ogre::TextureUnitState *specular_texture_unit;
+    Ogre::TextureUnitState *damaged_diffuse_texture_unit;
+    
+    diffuse_texture_unit = material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map");
+    specular_texture_unit = material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Specular_Map");
+    damaged_diffuse_texture_unit = material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Dmg_Diffuse_Map");
+
+    if (def.HasSpecularMap())
+    {
+        specular_texture_unit->setTextureName(def.specular_map);
+    }
+    if (def.HasDamagedDiffuseMap())
+    {
+        damaged_diffuse_texture_unit->setTextureName(def.damaged_diffuse_map);
+    }
+
+    diffuse_texture_unit->setTextureName(def.diffuse_map);
 
     /* Finalize */
 

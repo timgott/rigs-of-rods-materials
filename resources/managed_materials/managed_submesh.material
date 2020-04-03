@@ -1,5 +1,7 @@
 import * from "managed_mats.material"
 
+// TODO: This file doesn't seem to be used
+
 //author: derbymutt (Alexander Scheiner)
 material RoR/Submesh/Body :  RoR/Managed_Mats/Base
 {

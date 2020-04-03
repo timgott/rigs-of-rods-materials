@@ -4,12 +4,14 @@ uniform vec4 invShadowMapSize0;
 uniform vec4 invShadowMapSize1;
 uniform vec4 invShadowMapSize2;
 uniform vec4 pssmSplitPoints;
+
 uniform sampler2D diffuse;
 uniform sampler2D specular;
-uniform sampler2D normalMap;
+uniform sampler2D damageMap;
 uniform sampler2D shadowMap0;
 uniform sampler2D shadowMap1;
 uniform sampler2D shadowMap2;
+
 uniform vec4 lightDiffuse;
 uniform vec4 lightSpecular;
 uniform vec4 ambient;
@@ -39,9 +41,9 @@ float shadowPCF(sampler2D shadowMap, vec4 shadowMapPos, vec2 offset)
 
 // hlsl compatibility
 vec4 lit(float NdotL, float NdotH, float m) {
-  float ambient = 1.0;
+  float ambient = 1.0;	
   float diffuse = max(NdotL, 0.0);
-  float specular = step(0.0, NdotL) * max(NdotH * m, 0.0);
+  float specular = (NdotL < 0 || NdotH < 0) ? 0 : pow(NdotH, m);
 
   return vec4(ambient, diffuse, specular, 1.0);
 }
@@ -50,9 +52,10 @@ vec4 lit(float NdotL, float NdotH, float m) {
 void main()
 {
 	// calculate shadow
-	float shadowing = 1.0f;	
+	float shadowing = 0.0f;	
 	vec4 splitColour;
 
+#ifdef ENABLE_SHADOWS
 	if (vUv.z <= pssmSplitPoints.y)
 	{
 		splitColour = vec4(0.9, 0, 0, 1);
@@ -68,6 +71,7 @@ void main()
 		splitColour = vec4(0.9, 0.9, 0, 1);
 		shadowing = shadowPCF(shadowMap2, vLightPosition2, invShadowMapSize2.xy);/*2*/
 	}
+#endif
 
 	// retrieve normalised light vector, expand from range-compressed
 	vec3 lightVec = normalize(vLightDir);
@@ -86,6 +90,7 @@ void main()
 	// calculate lit value.
 	vec4 lighting = lit(dot(vNormal, lightVec), dot(vNormal, vHalfAngle), shininess * 52) * (0.3f + 0.7f * shadowing);
 
-	gl_FragColor = (diffuseColour * clamp(ambient + lightDiffuse * lighting.y, 0, 1)) + 	(lightSpecular * specularColour * lighting.z);
+	gl_FragColor = (diffuseColour * clamp(ambient + lightDiffuse * lighting.y, 0, 1)) + (lightSpecular * specularColour * lighting.z);
+
 	gl_FragColor.w = diffuseColour.w;
 }

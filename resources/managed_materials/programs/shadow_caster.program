@@ -1,0 +1,18 @@
+
+vertex_program PSSM/ShadowCasterVertex unified
+{
+    delegate PSSM/Cg/ShadowCasterVertex
+    delegate PSSM/GLSL/ShadowCasterVertex // GLSL should override Cg, so put GLSL AFTER Cg
+}
+
+fragment_program PSSM/ShadowCasterFrag unified
+{
+    delegate PSSM/Cg/ShadowCasterFrag
+    delegate PSSM/GLSL/ShadowCasterFrag
+}
+
+fragment_program PSSM/ShadowCasterAlphaFrag unified
+{
+    delegate PSSM/Cg/ShadowCasterAlphaFrag
+    delegate PSSM/GLSL/ShadowCasterAlphaFrag
+}

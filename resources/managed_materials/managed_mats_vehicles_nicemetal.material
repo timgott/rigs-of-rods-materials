@@ -1,6 +1,6 @@
 import * from "shadows.material"
 
-material managed/flexmesh_standard/specularonly_nicemetal
+material managed/flexmesh_standard/specular_nicemetal
 {
     technique BaseTechnique
     {
