@@ -2259,8 +2259,7 @@ void ActorSpawner::ProcessManagedMaterial(RigDef::ManagedMaterial & def)
 
     std::string material_name;
     bool usingClassicMaterials = App::gfx_classic_shaders.GetActive();
-
-    // TODO: Fix nicemetal material names
+    
     if (def.HasSpecularMap())
     {
         if (def.HasDamagedDiffuseMap())
@@ -2276,41 +2275,35 @@ void ActorSpawner::ProcessManagedMaterial(RigDef::ManagedMaterial & def)
             material_name = mat_name_base + "/simple";
     }
 
+    // update material's pass settings
     Ogre::MaterialPtr material = this->InstantiateManagedMaterial(material_name, custom_name);
-
-    if (def.type != RigDef::ManagedMaterial::TYPE_INVALID)
+    for(Ogre::Technique* technique: material->getTechniques())
     {
-        if (def.options.double_sided)
+        for (Ogre::Pass* pass: technique->getPasses())
         {
-            material->getTechnique("BaseTechnique")->getPass("BaseRender")->setCullingMode(Ogre::CULL_NONE);
+            Ogre::TextureUnitState *diffuse_texture_unit = pass->getTextureUnitState("Diffuse_Map");
+            Ogre::TextureUnitState *specular_texture_unit = pass->getTextureUnitState("Specular_Map");
+            Ogre::TextureUnitState *damaged_diffuse_texture_unit = pass->getTextureUnitState("Dmg_Diffuse_Map");
+
+            // assign textures to material
+            diffuse_texture_unit->setTextureName(def.diffuse_map);
+
             if (def.HasSpecularMap())
             {
-                if (App::gfx_classic_shaders.GetActive())
-                {
-                    material->getTechnique("BaseTechnique")->getPass("Specular")->setCullingMode(Ogre::CULL_NONE);
-                }
+                specular_texture_unit->setTextureName(def.specular_map);
+            }
+            if (def.HasDamagedDiffuseMap())
+            {
+                damaged_diffuse_texture_unit->setTextureName(def.damaged_diffuse_map);
+            }
+
+            // disable culling on flat double sided objects
+            if (def.type != RigDef::ManagedMaterial::TYPE_INVALID && def.options.double_sided)
+            {
+                pass->setCullingMode(Ogre::CULL_NONE);
             }
         }
-    }
-
-    Ogre::TextureUnitState *diffuse_texture_unit;
-    Ogre::TextureUnitState *specular_texture_unit;
-    Ogre::TextureUnitState *damaged_diffuse_texture_unit;
-    
-    diffuse_texture_unit = material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Diffuse_Map");
-    specular_texture_unit = material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Specular_Map");
-    damaged_diffuse_texture_unit = material->getTechnique("BaseTechnique")->getPass("BaseRender")->getTextureUnitState("Dmg_Diffuse_Map");
-
-    if (def.HasSpecularMap())
-    {
-        specular_texture_unit->setTextureName(def.specular_map);
-    }
-    if (def.HasDamagedDiffuseMap())
-    {
-        damaged_diffuse_texture_unit->setTextureName(def.damaged_diffuse_map);
-    }
-
-    diffuse_texture_unit->setTextureName(def.diffuse_map);
+    }    
 
     /* Finalize */
 

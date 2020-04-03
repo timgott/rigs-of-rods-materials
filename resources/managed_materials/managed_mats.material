@@ -1,11 +1,11 @@
 abstract material RoR/Managed_Mats/Base
 {
-	//technique WithShadows: RoR/Managed_Mats/Base/base_receive_shadows {}
-    technique BaseTechnique: RoR/Managed_Mats/Base/base_receive_shadows {}
+	technique WithShadows: RoR/Managed_Mats/Base/base_receive_shadows {}
+    technique BaseTechnique: RoR/Managed_Mats/Base/base_technique {}
 }
 
 //No shadows on these
-abstract material RoR/Managed_Mats/Vegetation
+abstract material RoR/Managed_Mats/Vegetation : RoR/Managed_Mats/Base
 {	
 	technique *
 	{
@@ -34,7 +34,7 @@ abstract material RoR/Managed_Mats/Transparent : RoR/Managed_Mats/Base
 
 abstract technique RoR/Managed_Mats/Base/base_receive_shadows
 {
-    scheme shadows
+    scheme shadows // technique will be active automatically as soon as this scheme is selected
 
 	pass BaseRender
 	{
