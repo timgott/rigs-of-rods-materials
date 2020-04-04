@@ -26,16 +26,18 @@ void main()
 	// calculate output position
 	gl_Position = worldViewProjMatrix * position;
 
+	vec3 worldPosition = (worldMatrix * position).xyz;
+
 	// main uv's unchanged
 	vUv.xy = uv0;
 	vUv.z = gl_Position.z;
 
 	// calculate tangent space light vector
 	//Get object space light direction
-	vLightDir = normalize(lightPosition.xyz - (position * lightPosition.w).xyz);
+	vLightDir = normalize(lightPosition.xyz - worldPosition * lightPosition.w);
 
 	// Calculate half-angle in tangent space
-	vec3 eyeDir = normalize(eyePosition - position.xyz);
+	vec3 eyeDir = normalize(eyePosition - worldPosition);
 	vHalfAngle = normalize(eyeDir + vLightDir);
 	vLookDir = -eyeDir;
 
@@ -44,5 +46,5 @@ void main()
 	vLightPosition1 = texWorldViewProjMatrix1 * position;
 	vLightPosition2 = texWorldViewProjMatrix2 * position;
 
-	vNormal = mat3(worldMatrix) * normal;
+	vNormal = mat3(worldMatrix) * normal; //Assume there is no stretching, otherwise world inverse transpose should be used here.
 }

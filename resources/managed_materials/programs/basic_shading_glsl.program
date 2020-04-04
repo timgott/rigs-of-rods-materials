@@ -29,8 +29,8 @@ vertex_program BasicShading/GLSL/BasicVertex glsl
 
 	default_params
 	{
-		param_named_auto lightPosition				light_position_object_space 0
-		param_named_auto eyePosition				camera_position_object_space
+		param_named_auto lightPosition				light_position 0
+		param_named_auto eyePosition				camera_position
 		param_named_auto worldViewProjMatrix		worldviewproj_matrix
 		param_named_auto worldMatrix				world_matrix
 		param_named_auto texWorldViewProjMatrix0	texture_worldviewproj_matrix 0
