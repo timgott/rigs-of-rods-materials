@@ -353,12 +353,7 @@ void ContentManager::InitManagedMaterials(std::string const & rg_name)
         ResourceGroupManager::getSingleton().addResourceLocation(PathCombine(managed_materials_dir, "programs/shared_params"), "FileSystem", rg_name);
     }
 
-    //Dirty, needs to be improved
-    if (App::gfx_shadow_type.GetActive() == GfxShadowType::PSSM)
-    {
-        ResourceGroupManager::getSingleton().addResourceLocation(PathCombine(managed_materials_dir, "shadows/pssm/on"), "FileSystem", rg_name);
-    }
-
+    ResourceGroupManager::getSingleton().addResourceLocation(PathCombine(managed_materials_dir, "shadows"), "FileSystem", rg_name);
     ResourceGroupManager::getSingleton().addResourceLocation(PathCombine(managed_materials_dir, "programs"), "FileSystem", rg_name);
     ResourceGroupManager::getSingleton().addResourceLocation(PathCombine(managed_materials_dir, "texture"), "FileSystem", rg_name);
 
