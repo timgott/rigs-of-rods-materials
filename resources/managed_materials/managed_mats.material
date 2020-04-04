@@ -1,3 +1,5 @@
+set $shininess 0.0
+
 abstract material RoR/Managed_Mats/Base
 {
 	technique WithShadows: RoR/Managed_Mats/Base/ReceiveShadows {}
@@ -38,13 +40,15 @@ abstract technique RoR/Managed_Mats/Base/ReceiveShadows
 
 	pass BaseRender
 	{
-		ambient 1 1 1 1
+		ambient 0 0 0 1
 		diffuse 1 1 1 1
 
 		vertex_program_ref BasicShading/Vertex {}
         fragment_program_ref BasicShading/FragShadows {
+			param_named reflectiveness float $shininess // FIXME: not in Cg shader!!
 		}
 
+		// texture 0 (order must match shader programs)
 		texture_unit shadow_tex0
 		{
 			content_type shadow
@@ -52,6 +56,7 @@ abstract technique RoR/Managed_Mats/Base/ReceiveShadows
 			tex_border_colour 1.0 1.0 1.0 1.0
 			filtering anisotropic anisotropic none
 		}
+		// texture 1
 		texture_unit shadow_tex1
 		{
 			content_type shadow
@@ -59,6 +64,7 @@ abstract technique RoR/Managed_Mats/Base/ReceiveShadows
 			tex_border_colour 1.0 1.0 1.0 1.0
 			filtering anisotropic anisotropic none
 		}
+		// texture 2
 		texture_unit shadow_tex2
 		{
 			content_type shadow
@@ -67,19 +73,27 @@ abstract technique RoR/Managed_Mats/Base/ReceiveShadows
 			filtering anisotropic anisotropic none
 		}
 
+		// texture 3
         texture_unit Diffuse_Map
 		{
 			texture_alias diffuse_tex
 		}
 
+		// texture 4
         texture_unit Specular_Map
 		{
 			// nothing specified for now, derivers can override
 		}
 
+		// texture 5
 		texture_unit Dmg_Diffuse_Map
 		{
 			tex_coord_set 2
+		}
+
+		// texture 6
+		texture_unit ReflectionMap {
+			texture EnvironmentTexture cubic 0
 		}
 	}
 }
@@ -88,26 +102,36 @@ abstract technique RoR/Managed_Mats/Base/NoShadows
 {
 	pass BaseRender
 	{
-        ambient 1 1 1 1
+        ambient 0 0 0 1
 		diffuse 1 1 1 1
 
         vertex_program_ref BasicShading/Vertex {}
-        fragment_program_ref BasicShading/Frag {}
+        fragment_program_ref BasicShading/Frag {
+			param_named reflectiveness float $shininess // FIXME: not in Cg shader!!
+		}
 
+		// texture 0 (order must match shader programs)
         texture_unit Diffuse_Map
 		{
 			texture_alias diffuse_tex
 			tex_coord_set 0
 		}
 
+		// texture 1
         texture_unit Specular_Map
 		{
 			// nothing specified for now, derivers can override
 		}
 
+		// texture 2
 		texture_unit Dmg_Diffuse_Map
 		{
 			tex_coord_set 2
+		}
+
+		// textrue 3
+		texture_unit Reflection_Map {
+			texture EnvironmentTexture cubic 0
 		}
 	}
 }

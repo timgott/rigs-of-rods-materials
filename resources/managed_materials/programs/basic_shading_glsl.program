@@ -62,6 +62,7 @@ fragment_program BasicShading/GLSL/Frag glsl : BasicShading/GLSL/Frag_base
 		param_named diffuse int 0
 		param_named specular int 1
 		param_named damageMap int 2
+		param_named reflectionCubeMap int 3
 	}
 }
 
@@ -77,6 +78,7 @@ fragment_program BasicShading/GLSL/FragShadows glsl : BasicShading/GLSL/Frag_bas
 		param_named diffuse int 3
 		param_named specular int 4
 		param_named damageMap int 5
+		param_named reflectionCubeMap int 6
 		
 		param_named_auto invShadowMapSize0	inverse_texture_size 0
 		param_named_auto invShadowMapSize1	inverse_texture_size 1

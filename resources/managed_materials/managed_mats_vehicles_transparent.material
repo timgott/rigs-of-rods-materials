@@ -12,10 +12,12 @@ material managed/flexmesh_transparent/damage : RoR/Managed_Mats/Transparent
 
 material managed/flexmesh_transparent/specular : RoR/Managed_Mats/Transparent
 {
+    set $shininess 1.0
 }
 
 material managed/flexmesh_transparent/speculardamage : RoR/Managed_Mats/Transparent
 {
+    set $shininess 1.0
 }
 
 material managed/mesh_transparent/simple : RoR/Managed_Mats/Transparent
@@ -25,4 +27,5 @@ material managed/mesh_transparent/simple : RoR/Managed_Mats/Transparent
 
 material managed/mesh_transparent/specular : RoR/Managed_Mats/Transparent
 {
+    set $shininess 1.0
 }

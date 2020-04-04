@@ -1,3 +1,5 @@
+#version 120
+
 uniform vec4 lightPosition;			// object space
 uniform vec3 eyePosition;			// object space
 uniform mat4 worldViewProjMatrix;
@@ -11,6 +13,7 @@ attribute vec2 uv0;
 
 varying vec3 vUv;
 varying vec3 vLightDir;
+varying vec3 vLookDir;
 varying vec3 vHalfAngle;
 varying vec4 vLightPosition0;
 varying vec4 vLightPosition1;
@@ -33,11 +36,12 @@ void main()
 	// Calculate half-angle in tangent space
 	vec3 eyeDir = normalize(eyePosition - position.xyz);
 	vHalfAngle = normalize(eyeDir + vLightDir);
+	vLookDir = -eyeDir;
 
 	// Calculate the position of vertex in light space
 	vLightPosition0 = texWorldViewProjMatrix0 * position;
 	vLightPosition1 = texWorldViewProjMatrix1 * position;
 	vLightPosition2 = texWorldViewProjMatrix2 * position;
 
-	vNormal = normal;
+	vNormal = normal; //THESE ARE IN WORLD SPACE ALREADY... except for wheels. yeah.
 }

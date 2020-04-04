@@ -12,10 +12,12 @@ material managed/flexmesh_standard/damage : RoR/Managed_Mats/Base
 
 material managed/flexmesh_standard/specular : RoR/Managed_Mats/Base
 {
+    set $shininess 1.0
 }
 
 material managed/flexmesh_standard/speculardamage : RoR/Managed_Mats/Base
 {
+    set $shininess 1.0
 }
 
 material managed/mesh_standard/simple : RoR/Managed_Mats/Base
@@ -24,4 +26,5 @@ material managed/mesh_standard/simple : RoR/Managed_Mats/Base
 
 material managed/mesh_standard/specular : RoR/Managed_Mats/Base
 {
+    set $shininess 1.0
 }
