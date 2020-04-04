@@ -3,6 +3,7 @@
 uniform vec4 lightPosition;			// object space
 uniform vec3 eyePosition;			// object space
 uniform mat4 worldViewProjMatrix;
+uniform mat4 worldMatrix;
 uniform mat4 texWorldViewProjMatrix0;
 uniform mat4 texWorldViewProjMatrix1;
 uniform mat4 texWorldViewProjMatrix2;
@@ -43,5 +44,5 @@ void main()
 	vLightPosition1 = texWorldViewProjMatrix1 * position;
 	vLightPosition2 = texWorldViewProjMatrix2 * position;
 
-	vNormal = normal; //THESE ARE IN WORLD SPACE ALREADY... except for wheels. yeah.
+	vNormal = mat3(worldMatrix) * normal;
 }
