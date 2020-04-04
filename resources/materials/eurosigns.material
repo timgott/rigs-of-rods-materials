@@ -2,9 +2,9 @@ import * from "managed_mats.material"
 
 material levelcrossingmedium: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -18,9 +18,9 @@ material levelcrossingmedium: RoR/Managed_Mats/Base
 }
 material sign-slippery: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -34,9 +34,9 @@ material sign-slippery: RoR/Managed_Mats/Base
 }
 material sign-rocks: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -50,9 +50,9 @@ material sign-rocks: RoR/Managed_Mats/Base
 }
 material sign-autostrasse: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -66,9 +66,9 @@ material sign-autostrasse: RoR/Managed_Mats/Base
 }
 material sign-maxspeed50: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -82,9 +82,9 @@ material sign-maxspeed50: RoR/Managed_Mats/Base
 }
 material sign-bluebuslane: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -98,9 +98,9 @@ material sign-bluebuslane: RoR/Managed_Mats/Base
 }
 material signcircle: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -114,9 +114,9 @@ material signcircle: RoR/Managed_Mats/Base
 }
 material sign-parkingzoneend: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -130,9 +130,9 @@ material sign-parkingzoneend: RoR/Managed_Mats/Base
 }
 material sign-novehicles: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -146,9 +146,9 @@ material sign-novehicles: RoR/Managed_Mats/Base
 }
 material sign-nohazmat: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -162,9 +162,9 @@ material sign-nohazmat: RoR/Managed_Mats/Base
 }
 material sign-Scurveright: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -178,9 +178,9 @@ material sign-Scurveright: RoR/Managed_Mats/Base
 }
 material sign-rightturn: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -194,9 +194,9 @@ material sign-rightturn: RoR/Managed_Mats/Base
 }
 material sign-maxspeed110: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -210,9 +210,9 @@ material sign-maxspeed110: RoR/Managed_Mats/Base
 }
 material sign-maxspeed80: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -226,9 +226,9 @@ material sign-maxspeed80: RoR/Managed_Mats/Base
 }
 material sign-pulloff: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -242,9 +242,9 @@ material sign-pulloff: RoR/Managed_Mats/Base
 }
 material levelcrossingnear: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -258,9 +258,9 @@ material levelcrossingnear: RoR/Managed_Mats/Base
 }
 material sign-trafficlight: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -274,9 +274,9 @@ material sign-trafficlight: RoR/Managed_Mats/Base
 }
 material sign-maxspeed130: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -290,9 +290,9 @@ material sign-maxspeed130: RoR/Managed_Mats/Base
 }
 material sign-roadnarrowsright: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -306,9 +306,9 @@ material sign-roadnarrowsright: RoR/Managed_Mats/Base
 }
 material sign-roadnarrowsleft: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -322,9 +322,9 @@ material sign-roadnarrowsleft: RoR/Managed_Mats/Base
 }
 material sign-blueYright: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -338,9 +338,9 @@ material sign-blueYright: RoR/Managed_Mats/Base
 }
 material sign-nocars: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -354,9 +354,9 @@ material sign-nocars: RoR/Managed_Mats/Base
 }
 material sign-bump: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -370,9 +370,9 @@ material sign-bump: RoR/Managed_Mats/Base
 }
 material sign-maxspeed20: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -386,9 +386,9 @@ material sign-maxspeed20: RoR/Managed_Mats/Base
 }
 material sign-hospital: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -402,9 +402,9 @@ material sign-hospital: RoR/Managed_Mats/Base
 }
 material sign-leftturn: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -418,9 +418,9 @@ material sign-leftturn: RoR/Managed_Mats/Base
 }
 material sign-noparking: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -434,9 +434,9 @@ material sign-noparking: RoR/Managed_Mats/Base
 }
 material sign-nopedestrians: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -450,9 +450,9 @@ material sign-nopedestrians: RoR/Managed_Mats/Base
 }
 material sign-twowaytraffic: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -466,9 +466,9 @@ material sign-twowaytraffic: RoR/Managed_Mats/Base
 }
 material sign-blueleftturn: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -482,9 +482,9 @@ material sign-blueleftturn: RoR/Managed_Mats/Base
 }
 material sign-noentry: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -498,9 +498,9 @@ material sign-noentry: RoR/Managed_Mats/Base
 }
 material sign-railway: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -514,9 +514,9 @@ material sign-railway: RoR/Managed_Mats/Base
 }
 material sign-maxspeed60: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -530,9 +530,9 @@ material sign-maxspeed60: RoR/Managed_Mats/Base
 }
 material levelcrossingdistant: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -546,9 +546,9 @@ material levelcrossingdistant: RoR/Managed_Mats/Base
 }
 material sign-parkingzones: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -562,9 +562,9 @@ material sign-parkingzones: RoR/Managed_Mats/Base
 }
 material sign-autostrasseend: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -578,9 +578,9 @@ material sign-autostrasseend: RoR/Managed_Mats/Base
 }
 material sign-maxspeed40: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -594,9 +594,9 @@ material sign-maxspeed40: RoR/Managed_Mats/Base
 }
 material sign-crosswinds: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -610,9 +610,9 @@ material sign-crosswinds: RoR/Managed_Mats/Base
 }
 material sign-blueYleft: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -626,9 +626,9 @@ material sign-blueYleft: RoR/Managed_Mats/Base
 }
 material sign-protectedrailway: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -642,9 +642,9 @@ material sign-protectedrailway: RoR/Managed_Mats/Base
 }
 material sign-derestriction: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -658,9 +658,9 @@ material sign-derestriction: RoR/Managed_Mats/Base
 }
 material sign-rightpriority: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -674,9 +674,9 @@ material sign-rightpriority: RoR/Managed_Mats/Base
 }
 material sign-roadnarrows: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -690,9 +690,9 @@ material sign-roadnarrows: RoR/Managed_Mats/Base
 }
 material sign-Scurveleft: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -706,9 +706,9 @@ material sign-Scurveleft: RoR/Managed_Mats/Base
 }
 material sign-autobahn: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -722,9 +722,9 @@ material sign-autobahn: RoR/Managed_Mats/Base
 }
 material sign-autobahnend: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -738,9 +738,9 @@ material sign-autobahnend: RoR/Managed_Mats/Base
 }
 material sign-menatwork: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -754,9 +754,9 @@ material sign-menatwork: RoR/Managed_Mats/Base
 }
 material sign-stop: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map Diffuse_Map
 			{
@@ -770,9 +770,9 @@ material sign-stop: RoR/Managed_Mats/Base
 }
 material sign-warning: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -786,9 +786,9 @@ material sign-warning: RoR/Managed_Mats/Base
 }
 material sign-priorityintersec: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -802,9 +802,9 @@ material sign-priorityintersec: RoR/Managed_Mats/Base
 }
 material sign-maxspeed100: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -818,9 +818,9 @@ material sign-maxspeed100: RoR/Managed_Mats/Base
 }
 material sign-maxspeed120: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -834,9 +834,9 @@ material sign-maxspeed120: RoR/Managed_Mats/Base
 }
 material sign-maxspeed90: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -850,9 +850,9 @@ material sign-maxspeed90: RoR/Managed_Mats/Base
 }
 material sign-roundabout: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -866,9 +866,9 @@ material sign-roundabout: RoR/Managed_Mats/Base
 }
 material sign-descent10: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -882,9 +882,9 @@ material sign-descent10: RoR/Managed_Mats/Base
 }
 material sign-blueroundabout: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -898,9 +898,9 @@ material sign-blueroundabout: RoR/Managed_Mats/Base
 }
 material sign-tunnel: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -914,9 +914,9 @@ material sign-tunnel: RoR/Managed_Mats/Base
 }
 material sign-nostopping: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -930,9 +930,9 @@ material sign-nostopping: RoR/Managed_Mats/Base
 }
 material sign-deer: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -946,9 +946,9 @@ material sign-deer: RoR/Managed_Mats/Base
 }
 material sign-bluerightturn: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -962,9 +962,9 @@ material sign-bluerightturn: RoR/Managed_Mats/Base
 }
 material sign-parking: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -978,9 +978,9 @@ material sign-parking: RoR/Managed_Mats/Base
 }
 material sign-crossing: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -994,9 +994,9 @@ material sign-crossing: RoR/Managed_Mats/Base
 }
 material sign-maxspeed30: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1010,9 +1010,9 @@ material sign-maxspeed30: RoR/Managed_Mats/Base
 }
 material sign-fall: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1026,9 +1026,9 @@ material sign-fall: RoR/Managed_Mats/Base
 }
 material sign-crosswalk: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1042,9 +1042,9 @@ material sign-crosswalk: RoR/Managed_Mats/Base
 }
 material sign-leftpriority: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1058,9 +1058,9 @@ material sign-leftpriority: RoR/Managed_Mats/Base
 }
 material sign-maxspeed10: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1074,9 +1074,9 @@ material sign-maxspeed10: RoR/Managed_Mats/Base
 }
 material sign-bluearrow: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1090,9 +1090,9 @@ material sign-bluearrow: RoR/Managed_Mats/Base
 }
 material sign-nouturn: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1106,9 +1106,9 @@ material sign-nouturn: RoR/Managed_Mats/Base
 }
 material sign-maxspeed70: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1122,9 +1122,9 @@ material sign-maxspeed70: RoR/Managed_Mats/Base
 }
 material sign-notrucks: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1138,9 +1138,9 @@ material sign-notrucks: RoR/Managed_Mats/Base
 }
 material stopsign: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1154,9 +1154,9 @@ material stopsign: RoR/Managed_Mats/Base
 }
 material signsquare: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1170,9 +1170,9 @@ material signsquare: RoR/Managed_Mats/Base
 }
 material sign-yield: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1186,9 +1186,9 @@ material sign-yield: RoR/Managed_Mats/Base
 }
 material signtriangle: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -1202,9 +1202,9 @@ material signtriangle: RoR/Managed_Mats/Base
 }
 material sign-redstripes1: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{

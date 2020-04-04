@@ -2,9 +2,9 @@ import * from "managed_mats.material"
 
 material platform: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			ambient 0.500000 0.500000 0.500000 1.000000
 			diffuse 0.640000 0.640000 0.640000 1.000000
@@ -21,9 +21,9 @@ material platform: RoR/Managed_Mats/Base
 
 material platformedge: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			ambient 0.500000 0.500000 0.500000 1.000000
 			diffuse 0.240000 0.240000 0.240000 1.000000

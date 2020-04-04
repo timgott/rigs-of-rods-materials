@@ -2,9 +2,9 @@ import * from "managed_mats.material"
 
 material trafficlightsequence2: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -19,9 +19,9 @@ material trafficlightsequence2: RoR/Managed_Mats/Base
 }
 material trafficlightmain: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -35,9 +35,9 @@ material trafficlightmain: RoR/Managed_Mats/Base
 }
 material trafficlightsequence1: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender Diffuse_Map
+		pass * Diffuse_Map
 		{
 			depth_bias 2 [2]
 			texture_unit
