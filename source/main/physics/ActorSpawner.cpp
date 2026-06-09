@@ -399,7 +399,7 @@ void ActorSpawner::InitializeRig()
 
     m_flex_factory.CheckAndLoadFlexbodyCache();
 
-    m_managedmat_placeholder_template = Ogre::MaterialManager::getSingleton().getByName("rigsofrods/managedmaterial-placeholder"); // Built-in
+    m_managedmat_placeholder_template = Ogre::MaterialManager::getSingleton().getByName("RoR/Managed_Mats/Placeholder"); // Built-in
 
     m_apply_simple_materials = App::diag_simple_materials->getBool();
     if (m_apply_simple_materials)
@@ -2529,36 +2529,37 @@ void ActorSpawner::ProcessManagedMaterial(RigDef::ManagedMaterial & def)
 
     // Decide on the material type
     std::string mat_name_base;
-    if (def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_STANDARD)
+    if (def.type == RigDef::ManagedMaterialType::FLEXMESH_STANDARD)
     {
         mat_name_base = "managed/flexmesh_standard";
     }
-    else if (def.type == RigDef::ManagedMaterial::TYPE_FLEXMESH_TRANSPARENT)
+    else if (def.type == RigDef::ManagedMaterialType::FLEXMESH_TRANSPARENT)
     {
         mat_name_base = "managed/flexmesh_transparent";
     }
-    else if (def.type == RigDef::ManagedMaterial::TYPE_MESH_TRANSPARENT)
+    else if (def.type == RigDef::ManagedMaterialType::MESH_TRANSPARENT)
     {
         mat_name_base = "managed/mesh_transparent";
     }
-    else //if (def.type == RigDef::ManagedMaterial::TYPE_MESH_STANDARD)
+    else //if (def.type == RigDef::ManagedMaterialType::MESH_STANDARD)
     {
         mat_name_base = "managed/mesh_standard";
     }
 
     std::string material_name;
     bool usingClassicMaterials = !App::gfx_alt_actor_materials->getBool();
-
-    if (def.HasSpecularMap())
+    bool hasSpecularTex = (def.specular_map != "");
+    bool hasDamageTex = (def.damaged_diffuse_map != "");
+    if (hasSpecularTex)
     {
-        if (def.HasDamagedDiffuseMap())
+        if (hasDamageTex)
             material_name = mat_name_base + (usingClassicMaterials ? "/speculardamage_nicemetal" : "/speculardamage");
         else
             material_name = mat_name_base + (usingClassicMaterials ? "/specular_nicemetal" : "/specular");
     }
     else
     {
-        if (def.HasDamagedDiffuseMap())
+        if (hasDamageTex)
             material_name = mat_name_base + "/damage";
         else
             material_name = mat_name_base + "/simple";
@@ -2574,31 +2575,34 @@ void ActorSpawner::ProcessManagedMaterial(RigDef::ManagedMaterial & def)
     else
     {
         // Load material normally by name
-        material = this->InstantiateManagedMaterial(material_name, custom_name);
+        material = this->InstantiateManagedMaterial(resource_group, material_name, custom_name);
 
         // update material's pass settings
         for(Ogre::Technique* technique: material->getTechniques())
         {
             for (Ogre::Pass* pass: technique->getPasses())
             {
+                // assign textures to material
                 Ogre::TextureUnitState *diffuse_texture_unit = pass->getTextureUnitState("Diffuse_Map");
                 Ogre::TextureUnitState *specular_texture_unit = pass->getTextureUnitState("Specular_Map");
                 Ogre::TextureUnitState *damaged_diffuse_texture_unit = pass->getTextureUnitState("Dmg_Diffuse_Map");
 
-                // assign textures to material
-                diffuse_texture_unit->setTextureName(def.diffuse_map);
-
-                if (def.HasSpecularMap())
+                if (diffuse_texture_unit) {
+                    diffuse_texture_unit->setTextureName(def.diffuse_map);
+                } else {
+                    RoR::LogFormat("[RoR] DBG ActorSpawner::ProcessManagedMaterial(): Material %s pass %s without diffuse map", material_name, pass->getName());
+                }
+                if (specular_texture_unit && hasSpecularTex)
                 {
                     specular_texture_unit->setTextureName(def.specular_map);
                 }
-                if (def.HasDamagedDiffuseMap())
+                if (damaged_diffuse_texture_unit && hasDamageTex)
                 {
                     damaged_diffuse_texture_unit->setTextureName(def.damaged_diffuse_map);
                 }
 
                 // disable culling on flat double sided objects
-                if (def.type != RigDef::ManagedMaterial::TYPE_INVALID && def.options.double_sided)
+                if (def.type != RigDef::ManagedMaterialType::INVALID && def.options.double_sided)
                 {
                     pass->setCullingMode(Ogre::CULL_NONE);
                 }

@@ -2940,23 +2940,3 @@ material tracks/beamblack
 		}
 	}
 }
-
-// Instantiated per-managedmaterial, globally
-// This is necessary to load meshes with original material names (= unchanged managed mat names)
-// - if not found, OGRE substitutes them with 'BaseWhite' which breaks subsequent processing.
-// See `RigSpawner::ProcessManagedMaterial()` in RigSpawner.cpp
-material rigsofrods/managedmaterial-placeholder
-{
-    technique
-    {
-        pass
-        {
-            lighting off
-            texture_unit
-            {
-                // Awful bright pink to be easily visible, see http://wiki.ogre3d.org/Materials#Solid_colour
-                colour_op_ex source1 src_manual src_current 1 0 0.7
-            }
-        }
-    }
-}
