@@ -2,9 +2,9 @@ import * from "managed_mats.material"
 
 material tracks/character: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias -20
 			texture_unit Diffuse_Map 1

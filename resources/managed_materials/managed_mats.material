@@ -1,90 +1,137 @@
-import * from "shadows.material"
-import * from "texture_manager.material"
+set $shininess 0.0
 
 abstract material RoR/Managed_Mats/Base
 {
-	technique BaseTechnique: Shadows/managed/base_receiver
-	{
-	//Texture is rendred here
-		pass BaseRender
-		{
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
-		}
-	}
-}
-
-abstract material RoR/Managed_Mats/BaseNoShadows
-{
-	technique BaseTechnique
-	{
-		pass BaseRender
-		{
-		 texture_unit Diffuse_Map
-		 {
-				texture_alias diffuse_tex
-		 }
-		}
-	}
-}
-
-abstract material RoR/Managed_Mats/BaseSpecular
-{
-	technique BaseTechnique: Shadows/managed/base_receiver
-	{
-	//Texture is rendred here
-		pass BaseRender
-		{
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
-		}
-		pass SpecularMapping1: Texture/managed/SpecularMapping
-		{
-			texture_unit SpecularMapping1_Tex
-			{
-				texture_alias specular_tex
-			}
-		}
-	}
+	technique WithShadows: RoR/Managed_Mats/Base/ReceiveShadows {}
+    technique BaseTechnique: RoR/Managed_Mats/Base/NoShadows {}
 }
 
 //No shadows on these
-abstract material RoR/Managed_Mats/Vegetation
+abstract material RoR/Managed_Mats/Vegetation : RoR/Managed_Mats/Base
 {	
-	technique BaseTechnique: Shadows/managed_transparent/base_receiver
+	technique *
 	{
-	//Texture is rendred here
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater_equal 192
 			cull_hardware none
 			cull_software none
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
 		}
 	}
 }
 
-abstract material RoR/Managed_Mats/Transparent
+abstract material RoR/Managed_Mats/Transparent : RoR/Managed_Mats/Base
 {
-	technique BaseTechnique: Shadows/managed_transparent/base_receiver
-	{
-	//Texture is rendred here
-		pass BaseRender
-		{
-			alpha_rejection greater_equal 192
+	technique * {
+		pass * {
+			scene_blend alpha_blend
+
 			cull_hardware none
 			cull_software none
-			texture_unit Diffuse_Map
-			{
-				texture_alias diffuse_tex
-			}
+
+			depth_write off
+		}
+	}
+}
+
+abstract technique RoR/Managed_Mats/Base/ReceiveShadows
+{
+    scheme shadows // technique will be active automatically as soon as this scheme is selected
+
+	pass BaseRender
+	{
+		ambient 0 0 0 1
+		diffuse 1 1 1 1
+
+		vertex_program_ref BasicShading/Vertex {}
+        fragment_program_ref BasicShading/FragShadows {
+			param_named reflectiveness float $shininess // FIXME: not in Cg shader!!
+		}
+
+		// texture 0 (order must match shader programs)
+		texture_unit shadow_tex0
+		{
+			content_type shadow
+			tex_address_mode clamp
+			tex_border_colour 1.0 1.0 1.0 1.0
+			filtering anisotropic anisotropic none
+		}
+		// texture 1
+		texture_unit shadow_tex1
+		{
+			content_type shadow
+			tex_address_mode clamp
+			tex_border_colour 1.0 1.0 1.0 1.0
+			filtering anisotropic anisotropic none
+		}
+		// texture 2
+		texture_unit shadow_tex2
+		{
+			content_type shadow
+			tex_address_mode clamp
+			tex_border_colour 1.0 1.0 1.0 1.0
+			filtering anisotropic anisotropic none
+		}
+
+		// texture 3
+        texture_unit Diffuse_Map
+		{
+			texture_alias diffuse_tex
+		}
+
+		// texture 4
+        texture_unit Specular_Map
+		{
+			// nothing specified for now, derivers can override
+		}
+
+		// texture 5
+		texture_unit Dmg_Diffuse_Map
+		{
+			tex_coord_set 2
+		}
+
+		// texture 6
+		texture_unit ReflectionMap {
+			texture EnvironmentTexture cubic 0
+		}
+	}
+}
+
+abstract technique RoR/Managed_Mats/Base/NoShadows
+{
+	pass BaseRender
+	{
+        ambient 0 0 0 1
+		diffuse 1 1 1 1
+
+        vertex_program_ref BasicShading/Vertex {}
+        fragment_program_ref BasicShading/Frag {
+			param_named reflectiveness float $shininess // FIXME: not in Cg shader!!
+		}
+
+		// texture 0 (order must match shader programs)
+        texture_unit Diffuse_Map
+		{
+			texture_alias diffuse_tex
+			tex_coord_set 0
+		}
+
+		// texture 1
+        texture_unit Specular_Map
+		{
+			// nothing specified for now, derivers can override
+		}
+
+		// texture 2
+		texture_unit Dmg_Diffuse_Map
+		{
+			tex_coord_set 2
+		}
+
+		// textrue 3
+		texture_unit Reflection_Map {
+			texture EnvironmentTexture cubic 0
 		}
 	}
 }

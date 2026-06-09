@@ -2,9 +2,9 @@ import * from "managed_mats.material"
 
 material runwayheading09: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -16,9 +16,9 @@ material runwayheading09: RoR/Managed_Mats/Base
 }
 material runwaytouchdown: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -30,9 +30,9 @@ material runwaytouchdown: RoR/Managed_Mats/Base
 }
 material runwaythreshold: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -44,9 +44,9 @@ material runwaythreshold: RoR/Managed_Mats/Base
 }
 material runwaybase: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -58,9 +58,9 @@ material runwaybase: RoR/Managed_Mats/Base
 }
 material runwayfixeddistance: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -72,9 +72,9 @@ material runwayfixeddistance: RoR/Managed_Mats/Base
 }
 material runwayedge: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -90,9 +90,9 @@ material runwayedge: RoR/Managed_Mats/Base
 }
 material runwayblastpad: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -107,9 +107,9 @@ material runwayblastpad: RoR/Managed_Mats/Base
 }
 material runwaytaxient1: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -123,9 +123,9 @@ material runwaytaxient1: RoR/Managed_Mats/Base
 }
 material runwaydispthresh: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -139,9 +139,9 @@ material runwaydispthresh: RoR/Managed_Mats/Base
 }
 material taxiwayedge: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -157,9 +157,9 @@ material taxiwayedge: RoR/Managed_Mats/Base
 }
 material taxiwaylines: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -171,9 +171,9 @@ material taxiwaylines: RoR/Managed_Mats/Base
 }
 material taxiwayconcrete: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -187,9 +187,9 @@ material taxiwayconcrete: RoR/Managed_Mats/Base
 }
 material taxiway: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -203,9 +203,9 @@ material taxiway: RoR/Managed_Mats/Base
 }
 material runwaytaxiwaycross1: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -221,9 +221,9 @@ material runwaytaxiwaycross1: RoR/Managed_Mats/Base
 }
 material runwaytaxiwaytee1: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -239,9 +239,9 @@ material runwaytaxiwaytee1: RoR/Managed_Mats/Base
 }
 material rapidexit1: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -257,9 +257,9 @@ material rapidexit1: RoR/Managed_Mats/Base
 }
 material rapidexit2: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -275,9 +275,9 @@ material rapidexit2: RoR/Managed_Mats/Base
 }
 material rapidexit3: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -293,9 +293,9 @@ material rapidexit3: RoR/Managed_Mats/Base
 }
 material runwaytaxient3: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -311,9 +311,9 @@ material runwaytaxient3: RoR/Managed_Mats/Base
 }
 material runwaytaxiwaycross2: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -329,9 +329,9 @@ material runwaytaxiwaycross2: RoR/Managed_Mats/Base
 }
 material runwaytaxiwaytee2: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -347,9 +347,9 @@ material runwaytaxiwaytee2: RoR/Managed_Mats/Base
 }
 material rapidexit4: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -365,9 +365,9 @@ material rapidexit4: RoR/Managed_Mats/Base
 }
 material rapidexit5: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -383,9 +383,9 @@ material rapidexit5: RoR/Managed_Mats/Base
 }
 material rapidexit6: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -401,9 +401,9 @@ material rapidexit6: RoR/Managed_Mats/Base
 }
 material runwaytaxient4: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -419,9 +419,9 @@ material runwaytaxient4: RoR/Managed_Mats/Base
 }
 material runwaytaxitee3: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -437,9 +437,9 @@ material runwaytaxitee3: RoR/Managed_Mats/Base
 }
 material rapidexit7: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -455,9 +455,9 @@ material rapidexit7: RoR/Managed_Mats/Base
 }
 material rapidexit8: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -473,9 +473,9 @@ material rapidexit8: RoR/Managed_Mats/Base
 }
 material rapidexit9: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -491,9 +491,9 @@ material rapidexit9: RoR/Managed_Mats/Base
 }
 material runwaytaxitee3.001: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			alpha_rejection greater 0
 			alpha_to_coverage on
@@ -509,9 +509,9 @@ material runwaytaxitee3.001: RoR/Managed_Mats/Base
 }
 material airportgrass: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			texture_unit Diffuse_Map
 			{
@@ -524,9 +524,9 @@ material airportgrass: RoR/Managed_Mats/Base
 }
 material runwayheading05: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -540,9 +540,9 @@ material runwayheading05: RoR/Managed_Mats/Base
 }
 material runwayheading23: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -556,9 +556,9 @@ material runwayheading23: RoR/Managed_Mats/Base
 }
 material runwayheading27: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -572,9 +572,9 @@ material runwayheading27: RoR/Managed_Mats/Base
 }
 material runwayheading36: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -588,9 +588,9 @@ material runwayheading36: RoR/Managed_Mats/Base
 }
 material runwayheading18: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -604,9 +604,9 @@ material runwayheading18: RoR/Managed_Mats/Base
 }
 material runwayheading03: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -620,9 +620,9 @@ material runwayheading03: RoR/Managed_Mats/Base
 }
 material runwayheading21: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -636,9 +636,9 @@ material runwayheading21: RoR/Managed_Mats/Base
 }
 material runwayheading29: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map
@@ -652,9 +652,9 @@ material runwayheading29: RoR/Managed_Mats/Base
 }
 material runwayheading11: RoR/Managed_Mats/Base
 {
-	technique BaseTechnique
+	technique *
 	{
-		pass BaseRender
+		pass *
 		{
 			depth_bias 2 [2]
 			texture_unit Diffuse_Map

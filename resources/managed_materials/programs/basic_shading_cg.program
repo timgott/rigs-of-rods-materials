@@ -1,7 +1,7 @@
 
-vertex_program PSSM/shadow_caster_vs cg
+vertex_program PSSM/Cg/ShadowCasterVertex cg
 {
-	source pssm.cg
+	source cg/pssm.cg
 	profiles vs_2_0 arbvp1
 	entry_point shadow_caster_vs
 	default_params
@@ -9,27 +9,28 @@ vertex_program PSSM/shadow_caster_vs cg
 		param_named_auto wvpMat worldviewproj_matrix
 	}
 }
-fragment_program PSSM/shadow_caster_ps cg
+
+fragment_program PSSM/Cg/ShadowCasterFrag cg
 {
-	source pssm.cg
+	source cg/pssm.cg
 	profiles ps_2_0 arbfp1
 	entry_point shadow_caster_ps
 	default_params
 	{
 	}
 }
-fragment_program PSSM/shadow_caster_alpha_ps cg
+fragment_program PSSM/Cg/ShadowCasterAlphaFrag cg
 {
-	source pssm.cg
+	source cg/pssm.cg
 	profiles ps_2_0 arbfp1
 	entry_point shadow_caster_alpha_ps
 	default_params
 	{
 	}
 }
-vertex_program PSSM/shadow_receiver_vs cg
+vertex_program BasicShading/Cg/ShadowReceiverVertex cg
 {
-	source pssm.cg
+	source cg/pssm.cg
 	profiles vs_1_1 arbvp1
 	entry_point shadow_receiver_vs
 
@@ -47,9 +48,9 @@ vertex_program PSSM/shadow_receiver_vs cg
 	}
 }
 
-fragment_program PSSM/shadow_receiver_ps cg
+fragment_program BasicShading/Cg/ShadowReceiverFrag cg
 {
-	source pssm.cg
+	source cg/pssm.cg
 	profiles ps_2_x arbfp1
 	entry_point shadow_receiver_ps
 

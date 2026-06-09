@@ -1,0 +1,17 @@
+vertex_program BasicShading/Vertex unified
+{
+    delegate BasicShading/Cg/ShadowReceiverVertex
+    delegate BasicShading/GLSL/BasicVertex
+}
+
+fragment_program BasicShading/Frag unified
+{
+    delegate BasicShading/Cg/ShadowReceiverFrag
+    delegate BasicShading/GLSL/Frag
+}
+
+fragment_program BasicShading/FragShadows unified
+{
+    delegate BasicShading/Cg/ShadowReceiverFrag
+    delegate BasicShading/GLSL/FragShadows
+}

@@ -7,10 +7,10 @@ material Ogre/shadow/depth/caster
 		{
 			fog_override true
 			cull_hardware none
-			vertex_program_ref PSSM/shadow_caster_vs
+			vertex_program_ref PSSM/ShadowCasterVertex
 			{
 			}
-			fragment_program_ref PSSM/shadow_caster_alpha_ps
+			fragment_program_ref PSSM/ShadowCasterAlphaFrag
 			{
 			}
 		}

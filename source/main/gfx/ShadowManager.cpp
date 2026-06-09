@@ -153,6 +153,9 @@ void ShadowManager::processPSSM()
         setManagedMaterialSplitPoints(pssmSetup->getSplitPoints());
     }
     App::GetGfxScene()->GetSceneManager()->setShadowCameraSetup(PSSM_Shadows.mPSSMSetup);
+
+    // enable shadow techniques in materials
+    App::GetGfxScene()->GetSceneManager()->getCurrentViewport()->setMaterialScheme("shadows");
 }
 
 void ShadowManager::updatePSSM()
